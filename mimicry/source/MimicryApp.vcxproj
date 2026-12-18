@@ -48,6 +48,7 @@
     <Linkages-rmt_zlib>static</Linkages-rmt_zlib>
     <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
     <Linkage-zlib_static>static</Linkage-zlib_static>
+    <TargetName>Elex2ResMan</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <OutDir>$(SolutionDir)..\bin\</OutDir>
@@ -105,7 +106,7 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="MimicryApp\MimicryApp.cpp" />
+    <ClCompile Include="MimicryApp\elexresman.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

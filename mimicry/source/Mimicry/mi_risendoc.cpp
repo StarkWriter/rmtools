@@ -376,7 +376,7 @@ void mCRisenDoc::DocumentRisen3ClassData( mCString a_strName, MIUInt uVersion )
             EndBlock();
         }
     }
-    else if ( a_strName == "class gCInfo" && uVersion == 1 )
+    else if ( a_strName == "class gCInfo" && uVersion == 2 )
     {
         MIUInt const uInfoCommandCount = m_streamIn.ReadU16();
         MIUInt const uInfoConditionCount = m_streamIn.ReadU16();
@@ -448,8 +448,9 @@ MIBool mCRisenDoc::DocumentRisen3Hdr( void )
     for ( MIUInt s = 0; s < uSectionCount; s++ ) {
         m_streamIn.Seek( uOffsetSections + s * 4 );
         m_streamIn.Seek( m_streamIn.ReadU32() + 8 );  // displacement of 8 cause GAR5 header takes 8 byte
+
         StartBlock( ReadHash( "class" ) );
-        WriteLine( "ResourceRevision = " + m_streamIn.ReadString( 4 ) + ";" );
+        WriteLine( "ResourceRevision = \"" + m_streamIn.ReadString( 4 ) + "\";" );
         for ( MIUInt u = m_streamIn.ReadU32(); u--; )
         {
             mCString strName = m_streamIn.ReadString( m_streamIn.ReadU32() );

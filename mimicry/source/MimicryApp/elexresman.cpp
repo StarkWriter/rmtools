@@ -2,7 +2,7 @@
 #include "..\Mimicry.h"
 #include "..\Mimicry\mi_include_risen.h"
 #include "Windows.h"
-#include "zlib.h"
+#include "..\..\..\..\..\zlib14\zlib.h"
 
 namespace
 {

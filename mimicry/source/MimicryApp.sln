@@ -10,17 +10,23 @@ EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
+		Debug|x64 = Debug|x64
 		Release|Win32 = Release|Win32
+		Release|x64 = Release|x64
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{39AE260D-5EC7-4A61-95EF-F938DDBABF3E}.Debug|Win32.ActiveCfg = Debug|Win32
 		{39AE260D-5EC7-4A61-95EF-F938DDBABF3E}.Debug|Win32.Build.0 = Debug|Win32
+		{39AE260D-5EC7-4A61-95EF-F938DDBABF3E}.Debug|x64.ActiveCfg = Debug|Win32
 		{39AE260D-5EC7-4A61-95EF-F938DDBABF3E}.Release|Win32.ActiveCfg = Release|Win32
 		{39AE260D-5EC7-4A61-95EF-F938DDBABF3E}.Release|Win32.Build.0 = Release|Win32
+		{39AE260D-5EC7-4A61-95EF-F938DDBABF3E}.Release|x64.ActiveCfg = Release|Win32
 		{3E109589-9ABA-42CE-94AD-FDB89D595A83}.Debug|Win32.ActiveCfg = Debug|Win32
 		{3E109589-9ABA-42CE-94AD-FDB89D595A83}.Debug|Win32.Build.0 = Debug|Win32
+		{3E109589-9ABA-42CE-94AD-FDB89D595A83}.Debug|x64.ActiveCfg = Debug|Win32
 		{3E109589-9ABA-42CE-94AD-FDB89D595A83}.Release|Win32.ActiveCfg = Release|Win32
 		{3E109589-9ABA-42CE-94AD-FDB89D595A83}.Release|Win32.Build.0 = Release|Win32
+		{3E109589-9ABA-42CE-94AD-FDB89D595A83}.Release|x64.ActiveCfg = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

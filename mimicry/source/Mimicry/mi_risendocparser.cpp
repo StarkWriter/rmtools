@@ -175,7 +175,7 @@ MIBool mCRisenDocParser::ParseRisen3ClassData( mCString a_strName, MIUInt uVersi
                 return m_streamIn.Seek( uOffset ), m_streamOut.Seek( uOffsetOut ), MIFalse;
         }
     }
-    else if ( a_strName == "class gCInfo" && uVersion == 1 )
+    else if ( a_strName == "class gCInfo" && uVersion == 2 )
     {
         MIU16 u16InfoCommandCount = 0;
         MIU16 u16InfoConditionCount = 0;
@@ -344,9 +344,9 @@ MIBool mCRisenDocParser::ParseRisen3Hdr( MIBool a_bSetLastErrorLine, MIBool a_bE
     MIU64 u64Time = g_time();
     u64Time = ( u64Time << 32 ) | ( u64Time >> 32 );
     m_streamOut << "DT01" << ( MIU32 ) 0 << ( MIU32 ) 2 << ( MIU32 ) 0;
-    // TODO: ...
+    
     MIUInt uSectionCount = 0, uOffsetSections = m_streamOut.Tell();
-    for ( MIUInt u = 0; u < static_cast< MIUInt >( a_bElex ? 38 : 26 ); u++ )  // pad section offsets
+    for ( MIUInt u = 0; u < static_cast< MIUInt >( a_bElex ? 46 : 26 ); u++ )  // pad section offsets
         m_streamOut << ( MIU32 ) 0;
     for ( mCString strBlockName; EnterBlock( &( strBlockName = "" ), MIFalse, MITrue ); ++uSectionCount )
     {
@@ -368,6 +368,12 @@ MIBool mCRisenDocParser::ParseRisen3Hdr( MIBool a_bSetLastErrorLine, MIBool a_bE
                 return mCDocParser::SetLastErrorLine( a_bSetLastErrorLine, MIFalse ), m_streamIn.Seek( uOffset ), m_streamOut.Seek( uOffsetOut ), MIFalse;
             m_streamOut << u32ClassHash;
         }
+
+        m_streamIn.Skip(26);
+        //printf("%d\n", m_streamIn.Tell());
+        m_streamOut << m_streamIn.ReadString(4);
+        m_streamIn.Skip(2);
+        
         MIUInt uOffsetEntries = m_streamOut.Tell(), uEntriesCount = 0;
         m_streamOut << ( MIU32 ) 0;
         for ( ; MatchImmediate( "\"", MIFalse, MITrue ); ++uEntriesCount )
